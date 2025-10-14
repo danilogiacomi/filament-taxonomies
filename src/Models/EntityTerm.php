@@ -3,7 +3,10 @@
 namespace Net7\FilamentTaxonomies\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
+use Net7\FilamentTaxonomies\Observers\EntityTermObserver;
 
+#[ObservedBy([EntityTermObserver::class])]
 class EntityTerm extends Model
 {
     protected $fillable = [
