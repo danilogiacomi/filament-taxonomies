@@ -3,7 +3,7 @@
 namespace Net7\FilamentTaxonomies\Filament\Resources\TaxonomyResource\Pages;
 
 use Filament\Actions;
-use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\TextInput;
 use Filament\Resources\Pages\EditRecord;
 use Net7\FilamentTaxonomies\Filament\Resources\TaxonomyResource;
 
