@@ -2,6 +2,9 @@
 
 namespace Net7\FilamentTaxonomies\Filament\Resources;
 
+use Net7\FilamentTaxonomies\Filament\Resources\TermResource\Pages\ListTerms;
+use Net7\FilamentTaxonomies\Filament\Resources\TermResource\Pages\CreateTerm;
+use Net7\FilamentTaxonomies\Filament\Resources\TermResource\Pages\EditTerm;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables\Table;
@@ -14,7 +17,7 @@ class TermResource extends Resource
 {
     protected static ?string $model = Term::class;
 
-    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-tag';
+    protected static string | \BackedEnum | null $navigationIcon = 'heroicon-o-tag';
 
     protected static bool $shouldRegisterNavigation = false;
 
@@ -33,8 +36,8 @@ class TermResource extends Resource
         return $table
             ->columns([])
             ->filters([])
-            ->actions([])
-            ->bulkActions([]);
+            ->recordActions([])
+            ->toolbarActions([]);
     }
 
     public static function getRelations(): array
@@ -47,9 +50,9 @@ class TermResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index' => Pages\ListTerms::route('/'),
-            'create' => Pages\CreateTerm::route('/create'),
-            'edit' => Pages\EditTerm::route('/{record}/edit'),
+            'index' => ListTerms::route('/'),
+            'create' => CreateTerm::route('/create'),
+            'edit' => EditTerm::route('/{record}/edit'),
         ];
     }
 }

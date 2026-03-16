@@ -2,6 +2,7 @@
 
 namespace Net7\FilamentTaxonomies\Tests\Forms;
 
+use InvalidArgumentException;
 use Net7\FilamentTaxonomies\Enums\TaxonomyStates;
 use Net7\FilamentTaxonomies\Enums\TaxonomyTypes;
 use Net7\FilamentTaxonomies\Forms\Components\TaxonomySelect;
@@ -91,7 +92,7 @@ class TaxonomySelectTest extends TestCase
     /** @test */
     public function it_validates_level_parameters()
     {
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
 
         TaxonomySelect::make('categories')
             ->exactLevel(15); // Should fail - exceeds MAX_HIERARCHY_LEVEL
@@ -100,7 +101,7 @@ class TaxonomySelectTest extends TestCase
     /** @test */
     public function it_validates_min_level_parameter()
     {
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
 
         TaxonomySelect::make('categories')
             ->minLevel(-1); // Should fail - negative level
@@ -109,7 +110,7 @@ class TaxonomySelectTest extends TestCase
     /** @test */
     public function it_validates_max_level_parameter()
     {
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
 
         TaxonomySelect::make('categories')
             ->maxLevel(15); // Should fail - exceeds MAX_HIERARCHY_LEVEL

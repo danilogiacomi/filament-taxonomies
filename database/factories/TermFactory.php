@@ -2,6 +2,7 @@
 
 namespace Net7\FilamentTaxonomies\Database\Factories;
 
+use Net7\FilamentTaxonomies\Enums\UriTypes;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Net7\FilamentTaxonomies\Models\Term;
 
@@ -17,7 +18,7 @@ class TermFactory extends Factory
             'parent_id' => null,
             'uri' => $this->faker->url(),
             'exact_match_uri' => $this->faker->optional(0.3)->url(),
-            'uri_type' => \Net7\FilamentTaxonomies\Enums\UriTypes::internal->value,
+            'uri_type' => UriTypes::internal->value,
         ];
     }
 

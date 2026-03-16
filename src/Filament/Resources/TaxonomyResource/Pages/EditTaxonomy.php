@@ -2,8 +2,10 @@
 
 namespace Net7\FilamentTaxonomies\Filament\Resources\TaxonomyResource\Pages;
 
+use Filament\Actions\Action;
+use Filament\Actions\DeleteAction;
 use Filament\Actions;
-use Filament\Schemas\Components\TextInput;
+use Filament\Forms\Components\TextInput;
 use Filament\Resources\Pages\EditRecord;
 use Net7\FilamentTaxonomies\Filament\Resources\TaxonomyResource;
 
@@ -19,11 +21,11 @@ class EditTaxonomy extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            Actions\Action::make('semantic_data')
+            Action::make('semantic_data')
                 ->label('Manage Semantic Metadata')
                 ->icon('heroicon-o-code-bracket')
                 ->color('info')
-                ->form([
+                ->schema([
                     TextInput::make('uri')
                         ->label('URI')
                         ->disabled()
@@ -36,7 +38,7 @@ class EditTaxonomy extends EditRecord
                 ->action(function (array $data): void {
                     // URI is auto-generated, no manual update needed
                 }),
-            Actions\DeleteAction::make(),
+            DeleteAction::make(),
         ];
     }
 

@@ -2,6 +2,7 @@
 
 namespace Net7\FilamentTaxonomies\Tests\Models;
 
+use InvalidArgumentException;
 use Net7\FilamentTaxonomies\Enums\TaxonomyStates;
 use Net7\FilamentTaxonomies\Enums\TaxonomyTypes;
 use Net7\FilamentTaxonomies\Enums\UriTypes;
@@ -66,7 +67,7 @@ class TermTest extends TestCase
     /** @test */
     public function it_validates_hierarchy_level_limit()
     {
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('Term hierarchy cannot exceed 10 levels');
 
         // Create a chain of 11 levels (0-10)

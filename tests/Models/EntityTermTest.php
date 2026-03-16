@@ -2,6 +2,7 @@
 
 namespace Net7\FilamentTaxonomies\Tests\Models;
 
+use Illuminate\Database\QueryException;
 use Illuminate\Database\Eloquent\Model;
 use Net7\FilamentTaxonomies\Enums\TaxonomyStates;
 use Net7\FilamentTaxonomies\Enums\TaxonomyTypes;
@@ -147,7 +148,7 @@ class EntityTermTest extends TestCase
         ]);
 
         // Attempt to create duplicate should fail
-        $this->expectException(\Illuminate\Database\QueryException::class);
+        $this->expectException(QueryException::class);
 
         EntityTerm::create([
             'entity_type' => TestEntity::class,

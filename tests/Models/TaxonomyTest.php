@@ -2,6 +2,7 @@
 
 namespace Net7\FilamentTaxonomies\Tests\Models;
 
+use Illuminate\Database\QueryException;
 use Net7\FilamentTaxonomies\Enums\TaxonomyStates;
 use Net7\FilamentTaxonomies\Enums\TaxonomyTypes;
 use Net7\FilamentTaxonomies\Models\Taxonomy;
@@ -94,7 +95,7 @@ class TaxonomyTest extends TestCase
             'type' => TaxonomyTypes::public,
         ]);
 
-        $this->expectException(\Illuminate\Database\QueryException::class);
+        $this->expectException(QueryException::class);
 
         Taxonomy::create([
             'name' => 'Categories', // Same name, should generate same slug

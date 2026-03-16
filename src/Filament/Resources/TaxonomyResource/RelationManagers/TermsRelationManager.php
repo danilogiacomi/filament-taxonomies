@@ -2,13 +2,27 @@
 
 namespace Net7\FilamentTaxonomies\Filament\Resources\TaxonomyResource\RelationManagers;
 
+use Filament\Forms\Components\Textarea;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
+use Illuminate\Support\Str;
+use Filament\Forms\Components\Select;
+use Closure;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Actions\CreateAction;
+use Filament\Actions\ActionGroup;
+use Filament\Actions\EditAction;
+use Filament\Actions\Action;
+use Filament\Forms\Components\Toggle;
+use Filament\Forms\Components\TextInput;
+use Filament\Actions\DeleteAction;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
 use Filament\Forms;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Form;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables;
-use Filament\Tables\Actions\Action;
-use Filament\Tables\Actions\ActionGroup;
 use Filament\Tables\Table;
 use Net7\FilamentTaxonomies\Enums\UriTypes;
 use Net7\FilamentTaxonomies\Models\Term;
@@ -21,15 +35,15 @@ class TermsRelationManager extends RelationManager
     public function form(Schema $schema): Schema
     {
         return $schema->components([
-                Forms\Components\Textarea::make('name')
+                Textarea::make('name')
                     ->required()
                     ->columnSpanFull()
                     ->maxLength(1000)
                     ->autosize()
                     ->live(onBlur: true)
-                    ->afterStateUpdated(function (Forms\Get $get, Forms\Set $set, ?string $state) {
+                    ->afterStateUpdated(function (Get $get, Set $set, ?string $state) {
                         if ($state) {
-                            $set('slug', \Illuminate\Support\Str::slug($state));
+                            $set('slug', Str::slug($state));
                         }
                     })
                     // ->rules([
@@ -51,17 +65,17 @@ class TermsRelationManager extends RelationManager
                     //     },
                     // ])
                     ,
-                Forms\Components\Textarea::make('slug')
+                Textarea::make('slug')
                     ->columnSpanFull()
                     ->maxLength(1000)
                     ->autosize()
                     ->disabled()
                     ->dehydrated()
                     ->helperText('Auto-generated from name'),
-                Forms\Components\Select::make('parent_id')
+                Select::make('parent_id')
                     ->label('Parent Term')
                     ->columnSpanFull()
-                    ->options(function (Forms\Get $get) {
+                    ->options(function (Get $get) {
                         $currentId = $get('id');
 
                         // Get all potential parent terms
@@ -82,7 +96,7 @@ class TermsRelationManager extends RelationManager
                     ->helperText('Maximum hierarchy depth is '.Term::MAX_HIERARCHY_LEVEL.' levels')
                     ->rules([
                         function () {
-                            return function (string $attribute, $value, \Closure $fail) {
+                            return function (string $attribute, $value, Closure $fail) {
                                 if ($value && request()->route('record')) {
                                     $currentId = request()->route('record');
                                     if ($value == $currentId) {
@@ -100,7 +114,7 @@ class TermsRelationManager extends RelationManager
                             };
                         },
                     ]),
-                Forms\Components\Textarea::make('description')
+                Textarea::make('description')
                     ->columnSpanFull(),
                 TagsInput::make('aliases')
                     ->label('Aliases')
@@ -113,10 +127,10 @@ class TermsRelationManager extends RelationManager
         return $table
             ->recordTitleAttribute('name')
             ->columns([
-                Tables\Columns\TextColumn::make('name')->wrap(),
-                Tables\Columns\TextColumn::make('description')
+                TextColumn::make('name')->wrap(),
+                TextColumn::make('description')
                     ->limit(50),
-                Tables\Columns\TextColumn::make('parent.name')
+                TextColumn::make('parent.name')
                     ->label('Parent')
                     ->sortable(),
             ])
@@ -124,7 +138,7 @@ class TermsRelationManager extends RelationManager
                 //
             ])
             ->headerActions([
-                Tables\Actions\CreateAction::make()
+                CreateAction::make()
                     ->after(function (Term $record) {
                         // Regenerate URI after taxonomy relationship is established
                         if ($record->uri_type === UriTypes::internal) {
@@ -132,29 +146,29 @@ class TermsRelationManager extends RelationManager
                         }
                     }),
             ])
-            ->actions([
+            ->recordActions([
                 ActionGroup::make([
-                    Tables\Actions\EditAction::make(),
+                    EditAction::make(),
                     Action::make('semantic_data')
                         ->label('Manage Semantic Metadata')
                         ->icon('heroicon-o-code-bracket')
                         ->color('info')
-                        ->form([
-                            Forms\Components\Toggle::make('is_external_uri')
+                        ->schema([
+                            Toggle::make('is_external_uri')
                                 ->label('Use External URI')
                                 ->helperText('Enable to define a custom external URI instead of auto-generated internal URI')
                                 ->live()
                                 ->columnSpanFull(),
-                            Forms\Components\TextInput::make('uri')
+                            TextInput::make('uri')
                                 ->label('URI')
                                 ->required()
                                 ->url()
                                 ->columnSpanFull()
-                                ->disabled(fn (Forms\Get $get) => ! $get('is_external_uri'))
+                                ->disabled(fn (Get $get) => ! $get('is_external_uri'))
                                 ->helperText('Must not use the same domain as this application')
                                 ->rules([
-                                    function (Forms\Get $get) {
-                                        return function (string $attribute, $value, \Closure $fail) use ($get) {
+                                    function (Get $get) {
+                                        return function (string $attribute, $value, Closure $fail) use ($get) {
                                             if ($get('is_external_uri') && ! empty($value)) {
                                                 $appDomain = parse_url(env('APP_URL'), PHP_URL_HOST);
                                                 $uriDomain = parse_url($value, PHP_URL_HOST);
@@ -165,7 +179,7 @@ class TermsRelationManager extends RelationManager
                                         };
                                     },
                                 ]),
-                            Forms\Components\TextInput::make('exact_match_uri')
+                            TextInput::make('exact_match_uri')
                                 ->label('Exact Match URI')
                                 ->url()
                                 ->columnSpanFull()
@@ -191,12 +205,12 @@ class TermsRelationManager extends RelationManager
                                 'exact_match_uri' => $data['exact_match_uri'],
                             ]);
                         }),
-                    Tables\Actions\DeleteAction::make(),
+                    DeleteAction::make(),
                 ])->iconButton(),
             ])
-            ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
                 ]),
             ]);
     }

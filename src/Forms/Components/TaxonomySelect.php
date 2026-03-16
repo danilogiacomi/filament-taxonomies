@@ -2,6 +2,7 @@
 
 namespace Net7\FilamentTaxonomies\Forms\Components;
 
+use InvalidArgumentException;
 use Closure;
 use Filament\Forms\Components\Select;
 use Net7\FilamentTaxonomies\Models\EntityTerm;
@@ -35,7 +36,7 @@ class TaxonomySelect extends Select
     public function maxLevel(int $level): static
     {
         if ($level < 0 || $level > Term::MAX_HIERARCHY_LEVEL) {
-            throw new \InvalidArgumentException(
+            throw new InvalidArgumentException(
                 'Level must be between 0 and '.Term::MAX_HIERARCHY_LEVEL
             );
         }
@@ -48,7 +49,7 @@ class TaxonomySelect extends Select
     public function minLevel(int $level): static
     {
         if ($level < 0 || $level > Term::MAX_HIERARCHY_LEVEL) {
-            throw new \InvalidArgumentException(
+            throw new InvalidArgumentException(
                 'Level must be between 0 and '.Term::MAX_HIERARCHY_LEVEL
             );
         }
@@ -61,7 +62,7 @@ class TaxonomySelect extends Select
     public function exactLevel(int $level): static
     {
         if ($level < 0 || $level > Term::MAX_HIERARCHY_LEVEL) {
-            throw new \InvalidArgumentException(
+            throw new InvalidArgumentException(
                 'Level must be between 0 and '.Term::MAX_HIERARCHY_LEVEL
             );
         }

@@ -2,6 +2,10 @@
 
 namespace Net7\FilamentTaxonomies\Filament\Resources\TermResource\Pages;
 
+use Filament\Actions\Action;
+use Filament\Schemas\Components\Utilities\Get;
+use Closure;
+use Filament\Actions\DeleteAction;
 use Filament\Actions;
 use Filament\Forms;
 use Filament\Forms\Components\TextInput;
@@ -22,11 +26,11 @@ class EditTerm extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            Actions\Action::make('semantic_data')
+            Action::make('semantic_data')
                 ->label('Manage Semantic Data')
                 ->icon('heroicon-o-code-bracket')
                 ->color('info')
-                ->form([
+                ->schema([
                     Toggle::make('is_external_uri')
                         ->label('Use External URI')
                         ->helperText('Enable to define a custom external URI instead of auto-generated internal URI')
@@ -37,11 +41,11 @@ class EditTerm extends EditRecord
                         ->required()
                         ->url()
                         ->columnSpanFull()
-                        ->visible(fn (Forms\Get $get) => $get('is_external_uri'))
+                        ->visible(fn (Get $get) => $get('is_external_uri'))
                         ->helperText('Must not use the same domain as this application')
                         ->rules([
-                            function (Forms\Get $get) {
-                                return function (string $attribute, $value, \Closure $fail) use ($get) {
+                            function (Get $get) {
+                                return function (string $attribute, $value, Closure $fail) use ($get) {
                                     if ($get('is_external_uri') && ! empty($value)) {
                                         $appDomain = parse_url(env('APP_URL'), PHP_URL_HOST);
                                         $uriDomain = parse_url($value, PHP_URL_HOST);
@@ -78,7 +82,7 @@ class EditTerm extends EditRecord
                         'exact_match_uri' => $data['exact_match_uri'],
                     ]);
                 }),
-            Actions\DeleteAction::make(),
+            DeleteAction::make(),
         ];
     }
 }

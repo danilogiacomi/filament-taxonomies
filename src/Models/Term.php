@@ -2,6 +2,7 @@
 
 namespace Net7\FilamentTaxonomies\Models;
 
+use InvalidArgumentException;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
@@ -141,7 +142,7 @@ class Term extends Model
 
         static::saving(function (Term $term) {
             if ($term->parent_id && ! $term->validateHierarchyLevel()) {
-                throw new \InvalidArgumentException(
+                throw new InvalidArgumentException(
                     'Term hierarchy cannot exceed '.self::MAX_HIERARCHY_LEVEL.' levels'
                 );
             }

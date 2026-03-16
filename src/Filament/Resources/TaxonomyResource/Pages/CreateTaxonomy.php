@@ -2,6 +2,7 @@
 
 namespace Net7\FilamentTaxonomies\Filament\Resources\TaxonomyResource\Pages;
 
+use Filament\Actions\Action;
 use Filament\Actions;
 use Filament\Resources\Pages\CreateRecord;
 use Net7\FilamentTaxonomies\Filament\Resources\TaxonomyResource;
@@ -18,7 +19,7 @@ class CreateTaxonomy extends CreateRecord
     protected function getHeaderActions(): array
     {
         return [
-            Actions\Action::make('semantic_info')
+            Action::make('semantic_info')
                 ->label('About Semantic Metadata')
                 ->icon('heroicon-o-information-circle')
                 ->color('gray')
