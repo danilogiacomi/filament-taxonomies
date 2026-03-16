@@ -19,17 +19,18 @@ use Net7\FilamentTaxonomies\Enums\TaxonomyStates;
 use Net7\FilamentTaxonomies\Enums\TaxonomyTypes;
 use Net7\FilamentTaxonomies\Filament\Resources\TaxonomyResource\Pages;
 use Net7\FilamentTaxonomies\Models\Taxonomy;
+use BackedEnum;
+use Filament\Schemas\Schema;
 
 class TaxonomyResource extends Resource
 {
     protected static ?string $model = Taxonomy::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-squares-2x2';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-squares-2x2';
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema->components([
                 Section::make([
                     TextInput::make('name')
                         ->required()

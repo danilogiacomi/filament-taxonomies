@@ -12,15 +12,15 @@ use Filament\Tables\Actions\ActionGroup;
 use Filament\Tables\Table;
 use Net7\FilamentTaxonomies\Enums\UriTypes;
 use Net7\FilamentTaxonomies\Models\Term;
+use Filament\Schemas\Schema;
 
 class TermsRelationManager extends RelationManager
 {
     protected static string $relationship = 'terms';
 
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema->components([
                 Forms\Components\Textarea::make('name')
                     ->required()
                     ->columnSpanFull()

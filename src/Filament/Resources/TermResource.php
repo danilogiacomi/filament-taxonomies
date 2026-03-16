@@ -7,12 +7,14 @@ use Filament\Resources\Resource;
 use Filament\Tables\Table;
 use Net7\FilamentTaxonomies\Filament\Resources\TermResource\Pages;
 use Net7\FilamentTaxonomies\Models\Term;
+use BackedEnum;
+use Filament\Schemas\Schema;
 
 class TermResource extends Resource
 {
     protected static ?string $model = Term::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-tag';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-tag';
 
     protected static bool $shouldRegisterNavigation = false;
 
@@ -21,9 +23,9 @@ class TermResource extends Resource
         return [];
     }
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form->schema(self::getFormSchema());
+        return $schema->components(self::getFormSchema());
     }
 
     public static function table(Table $table): Table
